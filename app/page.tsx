@@ -131,7 +131,7 @@ export default function Home() {
             
             <div className="pt-2 flex gap-4 text-slate-500 text-sm">
                 <a href="https://github.com/Emapastrana21" target="_blank" className="hover:text-white transition flex items-center gap-1"><Github size={16}/> GitHub</a>
-                <a href="mailto:emapastri@gmail.com" className="hover:text-white transition flex items-center gap-1"><Mail size={16}/> Email</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=emapastri@gmail.com" target="_blank" className="hover:text-white transition flex items-center gap-1"><Mail size={16}/> Email</a>
             </div>
           </div>
 
