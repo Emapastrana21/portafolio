@@ -300,26 +300,32 @@ export default function Home() {
               <Terminal className="text-cyan-400" /> Stack Tecnológico
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { name: "JavaScript", desc: "ES6+, Async", color: "border-yellow-500/20" },
-                { name: "React / Next.js", desc: "Frontend Moderno", color: "border-blue-500/20" },
-                { name: "Node.js", desc: "Backend & API", color: "border-green-500/20" },
-                { name: "Python", desc: "Scripting", color: "border-blue-400/20" },
-                { name: "SQL", desc: "Bases de Datos", color: "border-slate-500/20" },
-                { name: "Java", desc: "Spring Boot", color: "border-orange-500/20" },
-                { name: "Tailwind", desc: "Estilos", color: "border-cyan-500/20" },
-                { name: "Git", desc: "Control versiones", color: "border-orange-500/20" },
-              ].map((skill, i) => (
-                <motion.div 
-                    key={i} 
-                    whileHover={{ scale: 1.05, backgroundColor: "rgba(30, 41, 59, 0.8)" }}
-                    className={`p-5 bg-slate-800/30 border ${skill.color} rounded-xl transition-all cursor-default backdrop-blur-sm`}
-                >
-                  <div className="font-bold text-white text-lg mb-1">{skill.name}</div>
-                  <div className="text-xs text-slate-500 font-medium group-hover:text-slate-400">{skill.desc}</div>
-                </motion.div>
-              ))}
-            </div>
+  {[
+    { name: "JavaScript", desc: "ES6+, Async", color: "border-yellow-500/20" },
+    { name: "React / Next.js", desc: "Frontend Moderno", color: "border-blue-500/20" },
+    { name: "Node.js", desc: "Backend & API", color: "border-green-500/20" },
+    { name: "Python", desc: "Scripting", color: "border-blue-400/20" },
+    { name: "SQL", desc: "Bases de Datos", color: "border-slate-500/20" },
+    { name: "Java", desc: "Spring Boot", color: "border-orange-500/20" },
+    { name: "Tailwind", desc: "Estilos", color: "border-cyan-500/20" },
+    { name: "Git", desc: "Control versiones", color: "border-orange-500/20" },
+  ].map((skill, i) => (
+    <motion.div 
+        key={i}
+        // 👇 ESTAS 3 LINEAS SON LA MAGIA NUEVA
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: i * 0.05 }} // Aparecen rapidito uno tras otro
+        viewport={{ once: true }} // Solo lo hace la primera vez que bajas
+        // 👆 FIN DE LA MAGIA
+        whileHover={{ scale: 1.05, backgroundColor: "rgba(30, 41, 59, 0.8)" }}
+        className={`p-5 bg-slate-800/30 border ${skill.color} rounded-xl transition-all cursor-default backdrop-blur-sm`}
+    >
+      <div className="font-bold text-white text-lg mb-1">{skill.name}</div>
+      <div className="text-xs text-slate-500 font-medium group-hover:text-slate-400">{skill.desc}</div>
+    </motion.div>
+  ))}
+</div>
         </section>
 
         <footer className="pt-20 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center gap-6">
